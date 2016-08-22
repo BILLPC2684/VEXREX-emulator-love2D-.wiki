@@ -2,7 +2,7 @@
 Because the emulator don't read ROM(s) as binary(due to lua's dofile() function),
 so the file must start with:
 `ROM = {`
-and `"opcodeName $1 $2"`(replace the " "spaces with [tabs])
+and `"opcodeName $1 $2"`(replace the "` `"spaces with [tabs])
 and end with with `}`
 
 ###OPCODES
@@ -28,13 +28,13 @@ PC = $1
 PC = ((? F == number)*1 or (? F != number)*2)
 # HALT                           
 returns "CPU HALTED!!!"
-# WRAM REGS        REGS          
+# WRAM REGS/number        REGS          
 RAM[$1] = $2
-# RRAM REGS        REGS          
+# RRAM REGS        REGS/number          
 $1 = RAM[$2]
-# DETC REGS        REGS          
+# DETC REGS        REGS/number          
 F = ((? $1 < $2)*1 or (? $1 == $2)*2 or (? $1 > $2)*3)
-# RNG  REGS        REGS          
+# RNG  REGS        REGS/number          
 $1 = RNG($1,$2)
 # WAIT REGS/number               
 wait $1(misec.)
@@ -44,8 +44,12 @@ R = $1
 G = $1
 # BCOL REGS/number               
 B = $1
-# ACOL REGS/number               
-A = $1 (may not be needed)
+# REAR REGS/number               
+$1 = screen[X][Y][R]
+# REAG REGS/number               
+$1 = screen[X][Y][G]
+# REAB REGS/number               
+$1 = screen[X][Y][B]
 # XPOS REGS/number               
 X = $1
 # YPOS REGS/number               
