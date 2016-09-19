@@ -44,12 +44,10 @@ returns "CPU HALTED!!!"
 RAM[$1] = $2
 # RRAM REGS        REGS/number          
 $1 = RAM[$2]
-# DETC REGS        REGS/number          
+# CMP REGS        REGS/number          
 F = ((? $1 < $2)*1 or (? $1 == $2)*2 or (? $1 > $2)*3)
 # RNG  REGS        REGS/number          
 $1 = RNG($1,$2)
-# WAIT REGS/number               
-wait $1(misec.)
 # RCOL REGS/number               
 R = $1
 # GCOL REGS/number               
