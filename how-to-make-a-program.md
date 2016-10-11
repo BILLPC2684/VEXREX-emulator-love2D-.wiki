@@ -19,11 +19,35 @@ $1 = keyboardPress($2)
 # CRLC REGS        REGS        
 $1(x),$2(y) = cursorPos
 # CLIK REGS        REGS        
-$1 = CursorPress($2) -- alittle glitchy only left click seems to work...
+$1 = CursorPress($2)
 # CRPS REGS/number        REGS/number        
 $1 = number
+# SRWX REGS        
+$1 = CursorWheelX
+# SRWY REGS        
+$1 = CursorWheelY
 # MOV  REGS        REGS          
 $1 = $2
+# SELB  REGS        --SELECT BYTES
+tempREG = $1
+# SP8A  REGS        REGS        --SEPARATE 1ST 8-BIT WORD 
+$1 = tempREG($2)[0-7]
+# SP8B  REGS        REGS        --SEPARATE 2ND 8-BIT WORD 
+$1 = tempREG($2)[0-7]
+# SP16  REGS        REGS        --SEPARATE HOLE 16-BIT WORD 
+$1 = tempREG($2)[0-15]
+# REMB  REGS        REGS        --REMOVE BYTE(WorkingInProgress)
+del tempREG($1)[$2-&2+8]
+# SETB  REGS        REGS        --SET END BYTE
+$1 = $1[1-30] .. $2
+# AND  REGS        REGS/number   
+$1 = $1 & $2
+# OR  REGS        REGS/number   
+$1 = $1 | $2
+# XOR  REGS        REGS/number   
+$1 = $1 ^ $2
+# NOT  REGS        --INV is also known as NOT
+$1 = !$1
 # ADD  REGS        REGS/number   
 $1 = $1 + $2
 # SUB  REGS        REGS/number   
