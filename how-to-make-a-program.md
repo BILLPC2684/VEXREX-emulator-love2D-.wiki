@@ -9,7 +9,7 @@ Because the emulator don't read ROM(s) as binary(due to lua's dofile() function)
 so the file must start with:
 `ROM = {`
 and `"opcodeName $1 $2"`(replace the "` `"spaces with [tabs])
-and end with with `}` if you want frameskip(s) for the for your program type in a new line `skipframe = <number>` or wana add a DataDrive well just type `drivename = "<filename.ext>"` how long you want your drive to be, you will type `fileLangth = <number>`
+and end with with `}` if you wana add a DataDrive well just type `drivename = "<filename.ext>"` how long you want your drive to be, you will type `fileLangth = <number>`
 
 ###OPCODES
 # LOAD REGS        number        
@@ -96,6 +96,8 @@ Plots a pixel at X,Y
 Plot pixels at POINT[1] to POINT[2]
 # RECT                           
 plot lines to make a rectangle from POINT[1] to POINT[2]
+# REND                           
+renders the screen
 # WSAV REGS/number               REGS/number               
 DataDrive[$1] = $2
 # RSAV REGS/number               REGS               
